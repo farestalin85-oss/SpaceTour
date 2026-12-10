@@ -1,13 +1,25 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "name": "SpaceTour",
+  "short_name": "SpaceTour",
+  "description": "explore space and planets with spacetour",
+  "start_url": "/SpaceTour/",
+  "scope": "/SpaceTour/",
+  "id": "/SpaceTour/",
   "display": "standalone",
-  "name": "Spacetour",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "Spacetour",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "id": "/spacetour/",
-  "description": "explore space and planets with spacetour"
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "android/android-launchericon-512-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android/android-launchericon-192-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
