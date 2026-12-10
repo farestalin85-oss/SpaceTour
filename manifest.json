@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Spacetour",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Spacetour",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "/spacetour/",
+  "description": "explore space and planets with spacetour"
+}
