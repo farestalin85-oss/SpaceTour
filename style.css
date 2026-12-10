@@ -1,0 +1,1157 @@
+body {
+    height: 100vh;
+    overflow: hidden;
+    margin: 0px;
+    min-height: 100vh;
+    background: radial-gradient(#1b2735,#090a0f)
+}
+
+.planet-wrapper {
+    position: absolute;
+    top: 7%;
+    right: 7%;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatPlanet1 7s infinite alternate ease-in-out;
+}
+
+.planet-1 {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    right: -4%;
+    background: radial-gradient(circle at 30% 30%, #ff9a9e 0%, #c77dff 45%, #5a189a 90%);
+    box-shadow: 
+        0 0 45px rgba(199, 125, 255, 0.7),
+        inset -18px -18px 28px rgba(10, 5, 25, 0.85),
+        inset 8px 8px 18px rgba(255, 255, 255, 0.4);
+    z-index: 2;
+}
+.planet-1::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 330px;
+    height: 52px;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 242, 254, 0.65);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5), inset 0 0 12px rgba(0, 242, 254, 0.4);
+    transform: translate(-50%, -50%) rotate(-22deg);
+    pointer-events: none;
+}
+.moon {
+    position: absolute;
+    top: 50px;
+    left: 150px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff3b0, #ffd166 50%, #f77f00 95%);
+    box-shadow: 0 0 22px #ffd166, inset -4px -4px 8px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+    animation: floatMoon 3.2s infinite alternate ease-in-out;
+}
+.planet-2 {
+    position: absolute;
+    bottom: 8%;
+    left: 5%;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #90e0ef 0%, #00b4d8 35%, #03045e 90%);
+    box-shadow: 
+        0 0 50px rgba(0, 180, 216, 0.55),
+        inset -22px -22px 35px rgba(2, 6, 23, 0.9),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.35);
+    animation: floatPlanet2 9s infinite alternate ease-in-out;
+}
+
+@keyframes floatPlanet1 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-18px, 22px) rotate(4deg); }
+}
+
+@keyframes floatPlanet2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(22px, -18px) scale(1.05); }
+}
+
+@keyframes floatMoon {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(10px, -14px); }
+}
+
+.star {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffffff, 0 0 16px #00f2fe;
+    z-index: 1;
+    animation: starGlowAndMove infinite alternate ease-in-out;
+}
+
+@keyframes starGlowAndMove {
+    0% {
+        opacity: 0.25;
+        transform: scale(0.75) translate(0px, 0px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.35) translate(12px, -12px);
+    }
+}
+
+/* الشهب السريعة */
+.shooting-star {
+    position: absolute;
+    width: 140px;
+    height: 3px;
+    background: linear-gradient(90deg, #ffffff, #00f2fe, transparent);
+    border-radius: 999px;
+    box-shadow: 0 0 15px #00f2fe, 0 0 25px #ffffff;
+    opacity: 0;
+    z-index: 1;
+    animation: shootFast 3.5s infinite ease-in-out;
+}
+
+@keyframes shootFast {
+    0% {
+        opacity: 0;
+        transform: translate(100px, -50px) rotate(-25deg);
+    }
+    15% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 1;
+        transform: translate(-850px, 350px) rotate(-25deg);
+    }
+    56%, 100% {
+        opacity: 0;
+        transform: translate(-850px, 350px) rotate(-25deg);
+    }
+}
+
+.app-content {
+    position: relative;
+    z-index: 10;
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 0 15px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.3rem;
+    color: #ffffff;
+    text-shadow: 0 0 15px #00f2fe, 0 0 30px #9d4edd;
+    margin-bottom: 20px;
+}
+
+/* 2. بطاقة الدخول الزجاجية المنحنية */
+.card {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px); /* تأثير الزجاج الضبابي فوق النجوم */
+    border: 1.5px solid rgba(0, 242, 254, 0.45);
+    border-radius: 26px; /* حواف منحنية ناعمة مثل الآيفون */
+    padding: 25px 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 254, 0.15);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #00f2fe;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* 3. خانات الإدخال (الاسم، العمر، الصف) */
+input[type="text"], input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    background: rgba(9, 10, 15, 0.8);
+    border: 1.5px solid #3a7bd5;
+    border-radius: 16px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #00ffcc;
+    box-shadow: 0 0 12px rgba(0, 255, 204, 0.4);
+}
+
+/* 4. زر اختيار الصورة الشخصية */
+.avatar-upload-btn {
+    display: block;
+    background: rgba(0, 242, 254, 0.12);
+    border: 1.5px dashed #00f2fe;
+    color: #00f2fe;
+    padding: 11px;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.avatar-upload-btn:hover {
+    background: rgba(0, 242, 254, 0.22);
+}
+
+/* 5. زر البداية (مقفل ثم مضيء) */
+#profileBtn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(45deg, #00b09b, #00f2fe);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#profileBtn:disabled {
+    background: #2d3748;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* 1. بطاقة الهوية الفضائية ثلاثية الأبعاد */
+.persona-screen-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    perspective: 1000px;
+}
+
+.holo-pass-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(49, 16, 82, 0.88));
+    border: 2px solid #00f2fe;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 242, 254, 0.4);
+    transition: transform 0.15s ease-out;
+    transform-style: preserve-3d;
+}
+
+.holo-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(0, 242, 254, 0.18) 45%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+    pointer-events: none;
+    animation: holoSweep 4s infinite linear;
+}
+
+@keyframes holoSweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+.pass-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #00b09b, #3a7bd5, #9d4edd);
+    padding: 11px 20px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+}
+
+.pass-id-code { background: rgba(0, 0, 0, 0.35); padding: 2px 8px; border-radius: 6px; font-family: monospace; }
+
+.pass-main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 22px 18px 22px;
+    text-align: left;
+}
+
+.pass-label { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; color: #00f2fe; margin-bottom: 2px; }
+.pass-info h3 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+.pass-meta-grid { display: flex; gap: 22px; }
+.pass-meta-grid p { font-size: 14.5px; font-weight: 700; color: #f8fafc; margin: 0; }
+
+.pass-avatar-ring {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #00f2fe, #9d4edd);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+    flex-shrink: 0;
+}
+
+.pass-avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background-color: #64748b; }
+
+.pass-footer-barcode {
+    background: rgba(9, 10, 15, 0.65);
+    border-top: 1px dashed rgba(0, 242, 254, 0.4);
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+}
+
+.barcode-lines {
+    width: 90px;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, #00f2fe 0px, #00f2fe 2px, transparent 2px, transparent 5px, #ffffff 5px, #ffffff 6px, transparent 6px, transparent 9px);
+    opacity: 0.8;
+}
+
+.pro-next-btn {
+    margin-top: 22px;
+    width: auto;
+    padding: 14px 46px;
+    border-radius: 999px;
+    border: 2px solid #00f2fe;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pro-next-btn:hover { transform: translateY(-3px); background: linear-gradient(135deg, #00b09b, #3a7bd5); }
+
+/* 2. البانر الانتقالي */
+.warp-banner-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(9, 10, 15, 0.78);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.warp-banner-box {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1.5px solid #00f2fe;
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.35);
+}
+
+.warp-icon { font-size: 42px; margin-bottom: 10px; }
+.warp-banner-box h3 { color: #00ffcc; font-size: 16px; margin-bottom: 14px; }
+.warp-progress-track { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; }
+.warp-progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #00f2fe, #00ffcc); transition: width 1.1s ease-in-out; }
+
+/* 3. بطاقة إدخال المواد المدمجة بشريط تمرير رفيع */
+.mission-card {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.85), rgba(23, 37, 84, 0.78));
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(0, 242, 254, 0.5);
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 242, 254, 0.1);
+}
+
+.mission-top-badge {
+    display: inline-block;
+    background: rgba(0, 242, 254, 0.14);
+    border: 1px solid rgba(0, 242, 254, 0.45);
+    color: #00f2fe;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.mission-heading {
+    font-size: 1.35rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #00f2fe, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+
+.mission-subtitle { color: #cbd5e1; font-size: 12.5px; margin-bottom: 12px; }
+.quick-chips-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
+
+.quick-chip {
+    width: auto;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 242, 254, 0.35);
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.capsule-input-box {
+    display: flex;
+    align-items: center;
+    background: rgba(9, 10, 15, 0.85);
+    border: 1.5px solid #3a7bd5;
+    border-radius: 16px;
+    padding: 4px 5px 4px 12px;
+}
+
+.capsule-input-box input { flex: 1; border: none; background: transparent; margin: 0; padding: 7px 6px 7px 0; color: #ffffff; font-size: 13.5px; }
+
+.capsule-add-btn {
+    width: auto;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00b09b, #00f2fe);
+    color: #090a0f;
+}
+
+.mission-list { list-style: none; margin: 12px 0; max-height: 120px; overflow-y: auto; padding-right: 6px; }
+.mission-list::-webkit-scrollbar { width: 5px; }
+.mission-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 999px; }
+.mission-list::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f2fe, #9d4edd); border-radius: 999px; }
+
+.mission-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, rgba(0, 242, 254, 0.14), rgba(157, 78, 221, 0.14));
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    border-left: 4px solid #00ffcc;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.remove-subj-btn { width: auto; background: rgba(255, 75, 92, 0.18); color: #ff6b81; border: 1px solid rgba(255, 75, 92, 0.4); border-radius: 8px; padding: 2px 7px; font-size: 11px; }
+
+.launch-orbit-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00b09b, #3a7bd5, #9d4edd);
+    color: #ffffff;
+}
+
+.launch-orbit-btn:disabled { background: #1e293b; color: #64748b; }
+
+/* 4. المرشدة الذكية الهولوغرامية */
+.ai-transparent-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(9, 10, 15, 0.45);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ai-holo-container {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(49, 16, 82, 0.92));
+    border: 2px solid #00f2fe;
+    border-radius: 30px;
+    padding: 28px 24px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(0, 242, 254, 0.5);
+}
+
+.ai-female-avatar-wrapper { position: relative; width: 110px; height: 110px; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; }
+.ai-energy-ring { position: absolute; inset: -6px; border-radius: 50%; border: 2.5px dashed #00ffcc; animation: spinRing 8s linear infinite; }
+@keyframes spinRing { 100% { transform: rotate(360deg); } }
+.ai-female-svg { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #00f2fe; box-shadow: 0 0 25px rgba(0, 242, 254, 0.6); }
+
+.ai-name-tag { display: inline-block; background: rgba(0, 242, 254, 0.15); border: 1px solid #00f2fe; color: #00f2fe; font-size: 10.5px; font-weight: 800; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+
+.voice-waves { display: flex; justify-content: center; align-items: center; gap: 4px; height: 20px; margin-bottom: 10px; }
+.voice-waves span { width: 4px; height: 8px; background: #00ffcc; border-radius: 999px; animation: soundWave 0.6s infinite alternate ease-in-out; }
+.voice-waves span:nth-child(2) { animation-delay: 0.15s; }
+.voice-waves span:nth-child(3) { animation-delay: 0.3s; }
+.voice-waves span:nth-child(4) { animation-delay: 0.45s; }
+@keyframes soundWave { from { height: 6px; } to { height: 20px; } }
+.ai-holo-container p { font-size: 16px; font-weight: 600; color: #ffffff; line-height: 1.5; }
+
+ai-fade-out {
+    animation: fadeOutSmooth 0.6s ease-in forwards;
+}
+
+@keyframes fadeOutSmooth {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.05); }
+}
+.ai-transparent-overlay {
+    transition: opacity 0.9s ease, backdrop-filter 0.9s ease !important;
+}
+
+.ai-holo-container {
+    transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease !important;
+}
+
+.ai-vanish-gradually {
+    opacity: 0 !important;
+    backdrop-filter: blur(0px) !important;
+    pointer-events: none !important;
+}
+
+.ai-vanish-gradually .ai-holo-container {
+    opacity: 0 !important;
+    transform: scale(0.88) translateY(-15px) !important;
+    filter: blur(15px) !important;
+}
+
+button, .quick-chip, .capsule-add-btn, .launch-orbit-btn, .pro-next-btn, .avatar-upload-btn {
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* توهج وارتفاع ناعم لأي زر مفعّل عند مرور الماوس */
+button:hover:not(:disabled),
+.quick-chip:hover,
+.capsule-add-btn:hover,
+.launch-orbit-btn:hover:not(:disabled),
+.pro-next-btn:hover,
+.avatar-upload-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 22px rgba(0, 242, 254, 0.65), 0 0 35px rgba(157, 78, 221, 0.4);
+    filter: brightness(1.12);
+    border-color: #00ffcc;
+}
+
+/* تأثير ضغطة خفيفة عند النقر */
+button:active:not(:disabled),
+.quick-chip:active,
+.capsule-add-btn:active,
+.pro-next-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+
+.music-float-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 60;
+    width: auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid #00f2fe;
+    color: #00f2fe;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+/* حاوية صفحة الحل */
+.study-workspace {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    animation: fadeInSmooth 0.5s ease-out;
+}
+
+/* تقسيم 4 مربعات للرياضيات (2x2) */
+.study-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* تقسيم 3 مربعات لباقي المواد (بدون آلة حاسبة) */
+.study-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.study-grid-3 .tile-finish {
+    grid-column: span 2; /* يمتد مربع الإنهاء بعرض أنيق في الأسفل */
+}
+
+/* تصميم كل مربع (Tile) */
+.study-tile {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.86), rgba(23, 37, 84, 0.8));
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(0, 242, 254, 0.45);
+    border-radius: 22px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.study-tile:hover {
+    border-color: #00ffcc;
+    transform: translateY(-2px);
+}
+
+.tile-tag {
+    background: rgba(0, 242, 254, 0.14);
+    border: 1px solid rgba(0, 242, 254, 0.4);
+    color: #00f2fe;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.tile-subject h2 {
+    font-size: 1.55rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.tile-subtext {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* المؤقت الرقمي */
+.digital-timer {
+    font-family: monospace;
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: #00ffcc;
+    text-shadow: 0 0 18px rgba(0, 255, 204, 0.6);
+    margin: 4px 0;
+}
+
+.digital-timer.warning {
+    color: #ff4b5c;
+    text-shadow: 0 0 18px rgba(255, 75, 92, 0.8);
+    animation: pulseOrb 0.8s infinite alternate;
+}
+
+/* الآلة الحاسبة داخل المربع */
+.calc-display {
+    text-align: right;
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: #00ffcc;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+}
+
+.calc-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    width: 100%;
+}
+
+.calc-buttons-grid button {
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.calc-btn-danger { background: rgba(255, 75, 92, 0.35) !important; color: #ff6b81 !important; }
+.calc-btn-equal { background: linear-gradient(135deg, #00b09b, #00f2fe) !important; color: #090a0f !important; }
+
+/* زر Finish */
+.finish-mission-btn {
+    margin-top: 10px;
+    padding: 13px 26px;
+    border-radius: 16px;
+    font-size: 15.5px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #10b981, #00b09b);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+
+/* نافذة تصوير الواجب + زر X العلوي */
+.hw-modal-overlay, .timeout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(9, 10, 15, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.hw-modal-box, .timeout-card {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+    border: 2px solid #00f2fe;
+    border-radius: 26px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 242, 254, 0.45);
+    animation: popInBanner 0.4s ease-out;
+}
+
+/* زر X الأنيق في الزاوية العلوية */
+.modal-close-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 75, 92, 0.2);
+    border: 1.5px solid #ff4b5c;
+    color: #ff6b81;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.modal-close-x:hover {
+    background: #ff4b5c;
+    color: #ffffff;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.hw-modal-icon { font-size: 42px; margin-bottom: 8px; }
+.hw-modal-box h3 { color: #00f2fe; margin-bottom: 6px; }
+.hw-modal-box p { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.45; }
+
+.hw-picture-btn {
+    display: block;
+    background: linear-gradient(135deg, #00b09b, #3a7bd5);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
+}
+
+/* رائد الفضاء الحزين المتحرك مثل GIF عند انتهاء الوقت */
+.timeout-card { border-color: #ff6b81; box-shadow: 0 0 40px rgba(255, 75, 92, 0.45); }
+.timeout-card h3 { color: #ff6b81; font-size: 1.35rem; margin-bottom: 6px; }
+.timeout-card p { color: #cbd5e1; font-size: 13px; }
+
+.animated-spaceman-gif {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spaceman-float {
+    font-size: 62px;
+    animation: sadSpacemanWobble 1.4s infinite ease-in-out;
+}
+
+.sad-bubble {
+    position: absolute;
+    top: -4px;
+    right: -8px;
+    font-size: 24px;
+    animation: floatMoon 1s infinite alternate ease-in-out;
+}
+
+@keyframes sadSpacemanWobble {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+
+
+
+.google-direct-btn {
+    margin-top: 10px;
+    width: auto;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4285F4, #34A853);
+    color: #ffffff;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(66, 133, 244, 0.45);
+    cursor: pointer;
+}
+
+
+/* منصة عرض الكوكب الواحد المفتوح بحجم كبير */
+.single-planet-stage {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid #ffd166;
+    border-radius: 22px;
+    padding: 24px 16px;
+    margin: 14px 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(255, 209, 102, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.single-planet-stage:hover {
+    transform: scale(1.03);
+    background: rgba(255, 209, 102, 0.12);
+}
+
+.big-planet-art {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    position: relative;
+    animation: floatMoon 2.5s infinite alternate ease-in-out;
+}
+
+/* شريط حالة الكواكب الأربعة (مفتوح vs مقفل) */
+.galaxy-mini-track {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.mini-track-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #94a3b8;
+}
+
+.mini-track-pill.unlocked {
+    border-color: #00ffcc;
+    color: #00ffcc;
+    background: rgba(0, 255, 204, 0.12);
+}
+
+.compact-planet-card {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(14px);
+    border: 2px solid #ffd166;
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 209, 102, 0.3);
+}
+
+/* مساحة دوران الكوكب بدون أي صندوق حوله */
+.planet-orbit-stage {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 6px 0;
+}
+
+/* رسم الكوكب الدائري بتوهج ثلاثي الأبعاد */
+.drawn-planet {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    position: relative;
+    animation: floatMoon 2.5s infinite alternate ease-in-out;
+}
+
+.saturn-art {
+    background: radial-gradient(circle at 30% 30%, #fff3b0, #ffd166 55%, #d97706 95%);
+    box-shadow: 0 0 25px rgba(255, 209, 102, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.5);
+}
+.saturn-art::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 130px;
+    height: 28px;
+    border: 3px solid rgba(255, 243, 176, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+.neptune-art {
+    background: radial-gradient(circle at 30% 30%, #90e0ef, #00b4d8 50%, #03045e 95%);
+    box-shadow: 0 0 25px rgba(0, 180, 216, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.5);
+}
+
+.mars-art {
+    background: radial-gradient(circle at 30% 30%, #ff9a9e, #ef4444 55%, #7f1d1d 95%);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.5);
+}
+
+.nova-art {
+    background: radial-gradient(circle at 30% 30%, #f3e8ff, #c77dff 50%, #5a189a 95%);
+    box-shadow: 0 0 28px rgba(199, 125, 255, 0.85), inset -12px -12px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* زر صغير وأنيق لبدء جولة جديدة */
+.compact-restart-btn {
+    width: auto;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00b09b, #3a7bd5);
+    color: #ffffff;
+}
+
+
+/* مسرح الكوكب القابل للكسر والانقسام */
+.breakable-planet-stage {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 14px auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* نصفي الكوكب */
+.planet-half {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    z-index: 2;
+}
+
+.left-half { clip-path: polygon(0 0, 52% 0, 46% 35%, 54% 68%, 48% 100%, 0 100%); }
+.right-half { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 54% 68%, 46% 35%); }
+
+/* خط الشق المتوهج في المنتصف */
+.planet-crack-line {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    opacity: 0;
+    background: linear-gradient(180deg, transparent 5%, #ffffff 50%, transparent 95%);
+    clip-path: polygon(49% 0, 53% 0, 47% 35%, 55% 68%, 49% 100%, 46% 100%, 52% 68%, 44% 35%);
+    filter: drop-shadow(0 0 8px #00ffcc);
+}
+
+/* 1. مرحلة الاهتزاز والتشقق */
+.breakable-planet-stage.cracking {
+    animation: planetShake 0.12s infinite linear;
+}
+.breakable-planet-stage.cracking .planet-crack-line {
+    opacity: 1;
+}
+
+@keyframes planetShake {
+    0% { transform: translate(-3px, 2px) rotate(-2deg); }
+    50% { transform: translate(3px, -2px) rotate(2deg); }
+    100% { transform: translate(-2px, -1px) rotate(-1deg); }
+}
+
+/* 2. مرحلة الانقسام والفتح */
+.breakable-planet-stage.opened .left-half {
+    transform: translateX(-55px) rotate(-28deg);
+    opacity: 0;
+}
+.breakable-planet-stage.opened .right-half {
+    transform: translateX(55px) rotate(28deg);
+    opacity: 0;
+}
+.breakable-planet-stage.opened .planet-crack-line {
+    opacity: 0;
+}
+
+/* قلب الكوكب المضيء الذي يظهر بعد الفتح */
+.planet-inner-core {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.35), rgba(0, 242, 254, 0.15));
+    border: 2px solid #ffd166;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(255, 209, 102, 0.7);
+    transform: scale(0.4);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.breakable-planet-stage.opened .planet-inner-core {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* === 4 كواكب جديدة كلياً لم تُستخدم في الخلفية === */
+/* 1. كوكب الزمرد الأخضر */
+.emerald-planet {
+    background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 50%, #064e3b 95%);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 2. كوكب العنبر الذهبي */
+.amber-planet {
+    background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 50%, #78350f 95%);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 3. كوكب الحمم البركانية */
+.magma-planet {
+    background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626 50%, #450a0a 95%);
+    box-shadow: 0 0 25px rgba(220, 38, 38, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* 4. كوكب الكوارتز الوردي */
+.quartz-planet {
+    background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899 50%, #831843 95%);
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.75), inset -12px -12px 18px rgba(0, 0, 0, 0.55);
+}
+.wisdom-screen-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(9, 10, 15, 0.92); /* تبدأ داكنة لتبرز الحكمة الكبيرة */
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 1.4s ease, backdrop-filter 1.4s ease;
+}
+
+/* بعد ظهور الحكمة الكبيرة: تتحول الخلفية إلى شفافة تدريجياً */
+.wisdom-screen-overlay.become-transparent {
+    background: rgba(9, 10, 15, 0.22);
+    backdrop-filter: blur(3px);
+}
+
+.wisdom-content-wrap {
+    max-width: 750px;
+    animation: wisdomZoomIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wisdomZoomIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+
+.wisdom-badge {
+    display: inline-block;
+    background: rgba(0, 255, 204, 0.2);
+    border: 1.5px solid #00ffcc;
+    color: #00ffcc;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.wisdom-content-wrap h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #ffffff;
+    text-shadow: 0 0 25px #00f2fe, 0 0 45px #ffd166;
+    margin-bottom: 20px;
+}
+
+.wisdom-close-hint {
+    color: #e2e8f0;
+    font-size: 13.5px;
+}
+
+#cardName {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ffffff, #00f2fe, #ffd166);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px rgba(0, 242, 254, 0.35);
+    margin: 4px 0 10px;
+}
+
+#cardAge, #cardGrade {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #00ffcc;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+
+#mathCalcTile,
+.calc-buttons-grid,
+.calc-buttons-grid button {
+    position: relative !important;
+    z-index: 50 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=divice-width", initial-scale="1.0">
+    <title>SpaceTour 🚀</title>
+    <script src="javascript.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    
+</head>
+<body>
+     <div id="unity-splash-screen" style="position: fixed; inset: 0; z-index: 999999; background: #000000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease;">
+    <div style="text-align: center; animation: unityFadeZoom 2.2s ease forwards;">
+        <p style="color: #94a3b8; font-size: 13px; letter-spacing: 4px; margin-bottom: 10px; font-family: sans-serif;">MADE WITH</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+                <polygon points="12 2 22 7.5 22 16.5 12 22 2 16.5 2 7.5 12 2"></polygon>
+                <polyline points="12 22 12 12"></polyline>
+                <polyline points="22 7.5 12 12 2 7.5"></polyline>
+            </svg>
+            <h1 style="color: #ffffff; font-size: 2.3rem; font-weight: 800; letter-spacing: 2px; font-family: 'Orbitron', sans-serif; margin: 0;">Unity</h1>
+        </div>
+    </div>
+</div>
+
+    <!-- طبقة الحكمة ملء الشاشة (تظهر الحكمة كبيرة أولاً ثم تصبح الخلفية شفافة) -->
+<div id="wisdom-fullscreen-overlay" class="wisdom-screen-overlay" style="display: none;" onclick="closeWisdomOverlay()">
+    <div class="wisdom-content-wrap">
+        <div class="wisdom-badge">✨ COSMIC WISDOM ✨</div>
+        <h1 id="wisdomBigText">"Knowledge takes you beyond the stars!"</h1>
+        <p class="wisdom-close-hint">Tap anywhere to close 🪐</p>
+    </div>
+</div>
+
+ <div id="space-bg">
+    <div class="planet-wrapper">
+        <div class="planet-1"></div>
+        <div class="moon"></div>
+    </div>
+     <div class="planet-2"></div>
+    </div>
+
+
+<button id="musicBtn" onclick="toggleSpaceSong()" class="music-float-btn">🎵 Space Music</button>
+<div class="app-content">
+    <h1>🚀 SpaceTour</h1>
+
+    <div id="welcome-screen" class="card">
+        <h2>👋 Welcome, Space Explorer!</h2>
+        <p>Enter your details to start your SpaceTour ✨</p>
+
+        <input type="text" id="studentName" placeholder="Your Name (e.g. Ali)" oninput="checkProfileInputs()">
+        <input type="number" id="studentAge" placeholder="Your Age (e.g. 15)" oninput="checkProfileInputs()">
+        <input type="text" id="studentGrade" placeholder="Your Grade (e.g. Grade 10)" oninput="checkProfileInputs()">
+
+        <label for="avatarUpload" class="avatar-upload-btn">
+            📸 Add Your Photo (Optional)
+        </label>
+        <input type="file" id="avatarUpload" accept="image/*" style="display: none;"  onchange="handlePhotoSelect(event)">
+
+<button id="profileBtn"  onclick="openHoloPass()" disabled>Please fill all fields 🌟</button>
+    </div>        
+</div>
+
+
+<!-- 1. بطاقة الهوية الفضائية ثلاثية الأبعاد (Holographic Space Pass) -->
+<div id="persona-screen" class="persona-screen-wrapper" style="display: none;">
+    <div class="holo-pass-card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+        <div class="holo-shine"></div>
+        <div class="pass-top-bar">
+            <span>🛸 GALACTIC ACADEMY PASS</span>
+            <span class="pass-id-code">#ST-2026</span>
+        </div>
+        <div class="pass-main-content">
+            <div class="pass-info">
+                <span class="pass-label">EXPLORER NAME</span>
+                <h3 id="cardName">Explorer Name</h3>
+                <div class="pass-meta-grid">
+                    <div>
+                        <span class="pass-label">AGE</span>
+                        <p id="cardAge">--</p>
+                    </div>
+                    <div>
+                        <span class="pass-label">GRADE / YEAR</span>
+                        <p id="cardGrade">--</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pass-avatar-ring">
+                <img id="cardAvatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 24 24'><rect width='24' height='24' fill='%2364748b'/><path fill='%23e2e8f0' d='M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.34 0-10 1.67-10 5V22h20v-2.5c0-3.33-6.66-5-10-5z'/></svg>" alt="User">
+            </div>
+        </div>
+        <div class="pass-footer-barcode">
+            <div class="barcode-lines"></div>
+            <span>AUTHORIZED FOR SPACETOUR</span>
+        </div>
+    </div>
+
+    <button onclick="transitionToSubjects()" class="pro-next-btn">Next ➡️</button>
+</div>
+
+<!-- 2. البانر الانتقالي الاحترافي -->
+<div id="transition-banner" class="warp-banner-overlay" style="display: none;">
+    <div class="warp-banner-box">
+        <div class="warp-icon" id="warpIcon">🪪</div>
+        <h3 id="warpTitle">Creating Your Space ID...</h3>
+        <div class="warp-progress-track">
+            <div class="warp-progress-fill" id="warpProgressBar"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. صفحة إدخال المواد بتصميم مدمج وأنيق -->
+<div id="subjects-screen" class="mission-card" style="display: none;">
+    <div id="missionPlanetCounter" style="font-size: 12px; color: #ffd166; font-weight: bold; margin-bottom: 6px;">
+    🪐 Planets Discovered: 0 / 4
+</div>
+    <div class="mission-top-badge">🛰️ MISSION CONTROL</div>
+    <h2 id="subjectsTitle" class="mission-heading">Plan Your SpaceTour</h2>
+    <p class="mission-subtitle">Add your subjects or tap a quick tag below ✨</p>
+
+    <div class="quick-chips-row">
+        <button type="button" class="quick-chip" onclick="quickAddSubject('Math')">🧮 Math</button>
+        <button type="button" class="quick-chip" onclick="quickAddSubject('Science')">🔬 Science</button>
+        <button type="button" class="quick-chip" onclick="quickAddSubject('English')">📖 English</button>
+        <button type="button" class="quick-chip" onclick="quickAddSubject('History')">🌍 History</button>
+    </div>
+
+    <div class="capsule-input-box">
+        <input type="text" id="subjectInput" placeholder="Type another subject..." onkeypress="if(event.key==='Enter') addSubject()">
+        <button type="button" onclick="addSubject()" class="capsule-add-btn">Add ➕</button>
+    </div>
+
+    <ul id="subjectsList" class="mission-list"></ul>
+
+    <button id="startMissionBtn" onclick="startMission()" class="launch-orbit-btn" disabled>
+        Add at least 1 subject 🌱
+    </button>
+</div>
+
+<!-- 4. المرشدة الذكية الهولوغرامية (NOVA Female AI) -->
+<div id="ai-overlay" class="ai-transparent-overlay" style="display: none;">
+    <div class="ai-holo-container">
+        <div class="ai-female-avatar-wrapper">
+            <div class="ai-energy-ring"></div>
+            <svg class="ai-female-svg" viewBox="0 0 120 120" xmlns="http://w3.org">
+                <defs>
+                    <linearGradient id="aiHair" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f2fe"/>
+                        <stop offset="100%" stop-color="#9d4edd"/>
+                    </linearGradient>
+                    <linearGradient id="aiSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="#0f172a"/>
+                <path d="M25 65 C22 25, 98 25, 95 65 C98 85, 88 105, 82 108 L38 108 C32 105, 22 85, 25 65 Z" fill="url(#aiHair)"/>
+                <path d="M48 82 L72 82 L88 112 L32 112 Z" fill="#1e293b" stroke="#00f2fe" stroke-width="1.5"/>
+                <path d="M40 50 C40 34, 80 34, 80 50 C80 70, 70 84, 60 84 C50 84, 40 70, 40 50 Z" fill="url(#aiSkin)"/>
+                <path d="M38 48 C42 30, 78 30, 82 48 C72 38, 55 40, 38 48 Z" fill="url(#aiHair)"/>
+                <ellipse cx="51" cy="56" rx="4" ry="2.5" fill="#00f2fe"/>
+                <ellipse cx="69" cy="56" rx="4" ry="2.5" fill="#00f2fe"/>
+                <path d="M54 70 Q60 75 66 70" fill="none" stroke="#3a7bd5" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="38" cy="58" r="4" fill="#00ffcc"/>
+                <circle cx="82" cy="58" r="4" fill="#00ffcc"/>
+            </svg>
+        </div>
+        <span class="ai-name-tag">✨ NOVA • AI SPACE GUIDE</span>
+        <div class="voice-waves"><span></span><span></span><span></span><span></span><span></span></div>
+        <p id="aiText">"Welcome to our program, here your SpaceTour will start!"</p>
+          <div id="aiDoneBanner" class="ai-done-banner" style="display: none;">
+                ✅ NOVA Briefing Complete • Orbit Ready! 🚀
+            </div>
+    </div>
+</div>
+
+<div id="study-screen" class="study-workspace" style="display: none;">
+    <div id="studyGrid" class="study-grid-4">
+        <!-- المربع 1: المادة الحالية والتقدم -->
+        <div class="study-tile tile-subject">
+            <span class="tile-tag" id="studyProgressBadge">SUBJECT 1 OF 1</span>
+            <h2 id="currentSubjectHeading">🧮 Math</h2>
+            <p class="tile-subtext">Focus mode active. Complete your work before time runs out!</p>
+
+            <button type="button" onclick="window.open('https://google.com', '_blank')" class="google-direct-btn">
+    Search on Google 🔍
+</button>
+        </div>
+
+
+
+        <!-- المربع 2: مؤقت الـ 15 دقيقة -->
+        <div class="study-tile tile-timer">
+            <span class="tile-tag">⏱️ MISSION TIMER</span>
+            <div id="timerDisplay" class="digital-timer">15:00</div>
+            <p class="tile-subtext">15 Minutes per subject</p>
+        </div>
+
+        <!-- المربع 3: الآلة الحاسبة (تظهر في الرياضيات فقط!) -->
+        <div id="mathCalcTile" class="study-tile tile-calc">
+            <span class="tile-tag">🧮 SPACE CALCULATOR</span>
+            <input type="text" id="calcScreen" readonly value="0" class="calc-display">
+            <div class="calc-buttons-grid">
+                <button type="button" onclick="calcClear()" class="calc-btn-danger">C</button>
+                <button type="button" onclick="calcPress('/')">÷</button>
+                <button type="button" onclick="calcPress('*')">×</button>
+                <button type="button" onclick="calcPress('-')">-</button>
+                <button type="button" onclick="calcPress('7')">7</button>
+                <button type="button" onclick="calcPress('8')">8</button>
+                <button type="button" onclick="calcPress('9')">9</button>
+                <button type="button" onclick="calcPress('+')">+</button>
+                <button type="button" onclick="calcPress('4')">4</button>
+                <button type="button" onclick="calcPress('5')">5</button>
+                <button type="button" onclick="calcPress('6')">6</button>
+                <button type="button" onclick="calcEqual()" class="calc-btn-equal">=</button>
+                <button type="button" onclick="calcPress('1')">1</button>
+                <button type="button" onclick="calcPress('2')">2</button>
+                <button type="button" onclick="calcPress('3')">3</button>
+                <button type="button" onclick="calcPress('0')">0</button>
+            </div>
+        </div>
+
+        <!-- المربع 4: زر الإنهاء -->
+        <div class="study-tile tile-finish">
+            <span class="tile-tag">🏁 COMPLETE MISSION</span>
+            <p class="tile-subtext">Done solving this subject?</p>
+            <button id="finishSubjectBtn" onclick="openHomeworkCheckModal()" class="finish-mission-btn">
+                Finish ✅
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- نافذة تصوير الواجب عند الضغط على Finish + زر X للإغلاق والانتقال للتالي -->
+<div id="hw-check-modal" class="hw-modal-overlay" style="display: none;">
+    <div class="hw-modal-box">
+        <button type="button" onclick="skipPhotoAndNext()" class="modal-close-x" title="Skip photo & go next">✖</button>
+        <div class="hw-modal-icon">📸</div>
+        <h3>Check Your Homework!</h3>
+        <p>Take or upload a picture of your homework to verify it, or press <b>✖</b> above to skip to the next subject.</p>
+
+        <label for="hwPhotoInput" class="hw-picture-btn" id="hwPhotoLabel">
+            📷 Take / Upload Homework Picture
+        </label>
+        <input type="file" id="hwPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handleHomeworkPhoto(event)">
+
+        <div id="hwPreviewBox" style="display: none; margin-top: 10px;">
+            <img id="hwPreviewImg" style="max-height: 110px; border-radius: 12px; border: 2px solid #00ffcc;">
+            <button type="button" onclick="skipPhotoAndNext()" class="launch-orbit-btn" style="margin-top: 10px;">
+                Verified! Next Subject ➡️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- بانر انتهاء الوقت (رائد فضاء حزين متحرك كـ GIF) -->
+<div id="timeout-banner" class="timeout-overlay" style="display: none;">
+    <div class="timeout-card">
+        <div class="animated-spaceman-gif">
+            <span class="spaceman-float">🧑‍🚀</span>
+            <span class="sad-bubble">😢💔</span>
+        </div>
+        <h3>Oh! You took a lot of time!</h3>
+        <p>The 15-minute orbit timer has ended for this subject.</p>
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <button type="button" onclick="addExtraTime()" class="quick-chip" style="flex:1; padding: 11px;">⏳ +5 Mins</button>
+            <button type="button" onclick="closeTimeoutAndNext()" class="launch-orbit-btn" style="flex:1; padding: 11px;">Next ➡️</button>
+        </div>
+    </div>
+</div>
+
+<div id="planets-screen" style="display: none; text-align: center;">
+    <div id="rest-screen" style="display: none; padding: 32px 22px; text-align: center; animation: fadeInSmooth 0.6s ease;">
+    <div style="font-size: 64px; margin-bottom: 12px;">🧑‍🚀💤</div>
+    <h2 id="restTitle" style="color: #00f2fe; font-size: 1.6rem; margin-bottom: 8px;">Great Work Today!</h2>
+    <p style="color: #cbd5e1; font-size: 14px; max-width: 340px; margin: 0 auto 22px; line-height: 1.5;">
+        Your spaceship is parked safely in orbit. Enjoy your rest and see you on your next SpaceTour! 🌌✨
+    </p>
+    <button type="button" onclick="returnToSubjectsFromRest()" class="compact-restart-btn">
+        Back to Subjects 📚
+    </button>
+</div>
+    <span class="tile-tag" id="planetProgressBadge">🌌 DISCOVERED PLANET #1</span>
+    <h2 id="congratsTitle" style="color: #00f2fe; font-size: 1.5rem; margin: 10px 0;">New Planet Found!</h2>
+    <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 18px;">👆 Tap the planet to break it open!</p>
+
+    <!-- الكوكب الكبير (يرسم ويتلون تلقائياً 100%) -->
+    <div id="breakablePlanetBox" onclick="crackAndOpenPlanet()" style="position: relative; width: 170px; height: 170px; margin: 15px auto; cursor: pointer;">
+        <div id="planetLeftHalf" style="position: absolute; inset: 0; border-radius: 50%; transition: all 0.8s ease;"></div>
+        <div id="planetRightHalf" style="position: absolute; inset: 0; border-radius: 50%; transition: all 0.8s ease;"></div>
+        <p id="miniCoreWisdom" style="display: none; position: absolute; left: 21px; top: 58px; z-index: 20; font-size: 11px; font-weight: bold; color: #ffd166; text-shadow: 0 0 8px #000, 0 0 12px #00f2fe; width: 120px; text-align: center; line-height: 1.3; margin: 0;"></p>
+
+        <div id="planetRightHalf style="position: absolute; inset: 0; border-radius: 50%; transition: all 0.8s ease;"></div>
+    </div>
+    
+
+    <h3 id="activePlanetTitle" style="color: #ffd166; font-size: 1.25rem; margin-top: 15px;">Jade Planet</h3>
+
+   <div style="display: flex; gap: 12px; justify-content: center; margin-top: 18px; flex-wrap: wrap;">
+    <button type="button" onclick="restartNewMission()" class="compact-restart-btn">
+        Start New Mission 🚀
+    </button>
+    <button type="button" onclick="finishAndRestSession()" class="compact-restart-btn" style="background: linear-gradient(135deg, #475569, #1e293b); border: 1.5px solid #94a3b8;">
+        Finish & Rest 🛌
+    </button>
+</div>
+
+<script>
+    // يضمن اختفاء شاشة Made with Unity بعد ثانيتين دائماً!
+    setTimeout(function() {
+        var unityBox = document.getElementById('unity-splash-screen');
+        if (unityBox) {
+            unityBox.style.opacity = '0';
+            setTimeout(function() {
+                unityBox.style.display = 'none';
+            }, 700);
+        }
+    }, 2000);
+</script>
+
+</body>
